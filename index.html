@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Kindness Challenge Presentation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Comic Neue', cursive;
+            background-color: #1a202c;
+            overflow: hidden;
+        }
+        h1, h2, h3, .heading-font {
+            font-family: 'Fredoka', sans-serif;
+        }
+        .slide {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+        }
+        .slide.active {
+            display: flex;
+            opacity: 1;
+        }
+        @keyframes bounce-slow {
+            0%, 100% { transform: translateY(-5%); }
+            50% { transform: translateY(5%); }
+        }
+        .animate-bounce-slow {
+            animation: bounce-slow 3s infinite;
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 1.5rem;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        .loader {
+            border: 4px solid #f3f3f3;
+            border-radius: 50%;
+            border-top: 4px solid #3498db;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            display: inline-block;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="h-screen flex flex-col">
+
+    <main id="presentation-area" class="flex-grow relative bg-white w-full flex items-center justify-center overflow-hidden">
+        
+        <!-- Navigation Buttons -->
+        <button onclick="changeSlide(-1)" class="absolute left-4 z-20 bg-white/80 hover:bg-white text-gray-800 p-4 rounded-full shadow-lg transition transform hover:scale-110 focus:outline-none group">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-gray-400 group-hover:text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M15 19l-7-7 7-7" /></svg>
+        </button>
+        <button onclick="changeSlide(1)" class="absolute right-4 z-20 bg-white/80 hover:bg-white text-gray-800 p-4 rounded-full shadow-lg transition transform hover:scale-110 focus:outline-none group">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-gray-400 group-hover:text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M9 5l7 7-7 7" /></svg>
+        </button>
+
+        <!-- Slide 1: Welcome -->
+        <div class="slide active w-full h-full flex-col items-center justify-center text-center p-8 bg-gradient-to-br from-blue-100 to-purple-100" data-note="Welcome class! Today we are going on a mission to become Kindness Experts.">
+            <div class="text-9xl mb-4 animate-bounce-slow">🤝✨</div>
+            <h1 class="text-6xl md:text-7xl font-bold text-indigo-600 mb-6 tracking-wide">The Kindness Challenge</h1>
+            <h2 class="text-4xl text-purple-600 font-bold mb-8 bg-white/60 inline-block px-8 py-2 rounded-full">Giving Great Compliments!</h2>
+            <p class="text-2xl text-gray-600 max-w-2xl bg-white px-8 py-6 rounded-2xl shadow-xl border-b-8 border-indigo-200">
+                How to use your words to fill someone’s bucket. 🪣💖
+            </p>
+        </div>
+
+        <!-- Slide 2: Definition -->
+        <div class="slide w-full h-full flex-col items-center justify-center p-8 bg-pink-50" data-note="Ask: 'How do you feel when someone says something nice to you?' Tell them it's a 'verbal hug'.">
+            <h2 class="text-5xl font-bold text-pink-500 mb-12">What is a Compliment?</h2>
+            <div class="flex flex-col md:flex-row items-center gap-12 max-w-5xl">
+                <div class="text-[10rem]">🎁</div>
+                <ul class="space-y-6 text-left">
+                    <li class="card p-6 text-3xl text-gray-700 flex items-center gap-4">
+                        <span class="text-pink-400 text-4xl">●</span> It is like a <strong>gift</strong> you give with words.
+                    </li>
+                    <li class="card p-6 text-3xl text-gray-700 flex items-center gap-4">
+                        <span class="text-pink-400 text-4xl">●</span> It is saying something nice about someone.
+                    </li>
+                    <li class="card p-6 text-3xl text-gray-700 flex items-center gap-4">
+                        <span class="text-pink-400 text-4xl">●</span> It makes others feel happy and proud!
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 3: Benefits -->
+        <div class="slide w-full h-full flex-col items-center justify-center p-8 bg-yellow-50" data-note="Giving compliments makes YOU feel good too!">
+            <h2 class="text-5xl font-bold text-yellow-600 mb-12">Why Give Compliments?</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl w-full px-4">
+                <div class="card p-8 flex flex-col items-center text-center transform hover:scale-105 transition border-b-8 border-yellow-300 h-full">
+                    <div class="text-7xl mb-4">☀️</div>
+                    <h3 class="text-3xl font-bold text-yellow-600 mb-2">Spread Sunshine</h3>
+                    <p class="text-2xl text-gray-600">Changes a bad day into a good day.</p>
+                </div>
+                <div class="card p-8 flex flex-col items-center text-center transform hover:scale-105 transition border-b-8 border-yellow-300 h-full">
+                    <div class="text-7xl mb-4">🤗</div>
+                    <h3 class="text-3xl font-bold text-yellow-600 mb-2">Make Friends</h3>
+                    <p class="text-2xl text-gray-600">Shows people you care about them.</p>
+                </div>
+                <div class="card p-8 flex flex-col items-center text-center transform hover:scale-105 transition border-b-8 border-yellow-300 h-full">
+                    <div class="text-7xl mb-4">🥰</div>
+                    <h3 class="text-3xl font-bold text-yellow-600 mb-2">Feel Good</h3>
+                    <p class="text-2xl text-gray-600">Making others happy makes <em>you</em> happy!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: Robot Machine -->
+        <div class="slide w-full h-full flex-col items-center justify-center p-8 bg-purple-50" data-note="AI TIME! Let the robot help you write a compliment.">
+            <h2 class="text-4xl md:text-5xl font-bold text-purple-600 mb-4">The Compliment Machine 🤖✨</h2>
+            <div class="bg-white p-8 rounded-3xl shadow-2xl max-w-3xl w-full border-b-8 border-purple-400">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                    <div>
+                        <label class="block text-gray-700 text-lg font-bold mb-2">Who is it for?</label>
+                        <input type="text" id="recipientName" placeholder="e.g., Best Friend" class="w-full p-4 rounded-xl border-2 border-purple-200 focus:border-purple-500 focus:outline-none text-xl bg-purple-50">
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 text-lg font-bold mb-2">What did they do?</label>
+                        <input type="text" id="recipientAction" placeholder="e.g., Shared lunch" class="w-full p-4 rounded-xl border-2 border-purple-200 focus:border-purple-500 focus:outline-none text-xl bg-purple-50">
+                    </div>
+                </div>
+                <button onclick="generateCompliment()" id="generateBtn" class="w-full bg-gradient-to-r from-purple-500 to-indigo-500 text-white font-bold py-4 px-8 rounded-xl text-2xl shadow-md transition transform hover:scale-[1.02] active:scale-95">
+                    ✨ Write Magic Compliment ✨
+                </button>
+                <div class="mt-8 relative min-h-[100px] flex items-center justify-center">
+                    <div id="complimentLoader" class="loader hidden"></div>
+                    <div id="complimentResult" class="hidden text-center text-3xl text-gray-800 font-bold italic">
+                        "<span id="complimentText">...</span>"
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer for Notes/Progress -->
+    <footer class="bg-gray-800 text-white p-4 flex justify-between items-center px-10">
+        <div class="flex items-center gap-4">
+            <span class="bg-blue-500 px-3 py-1 rounded font-bold" id="slide-num">1</span>
+            <p id="teacher-note" class="text-gray-300 italic">Welcome class! Today we are going on a mission to become Kindness Experts.</p>
+        </div>
+        <div class="flex gap-2" id="progress-dots"></div>
+    </footer>
+
+    <script>
+        let currentSlideIndex = 0;
+        const slides = document.querySelectorAll('.slide');
+        const teacherNote = document.getElementById('teacher-note');
+        const slideNumDisplay = document.getElementById('slide-num');
+
+        function updateSlideDisplay() {
+            slides.forEach((s, i) => {
+                s.classList.toggle('active', i === currentSlideIndex);
+            });
+            const activeSlide = slides[currentSlideIndex];
+            teacherNote.innerText = activeSlide.getAttribute('data-note');
+            slideNumDisplay.innerText = currentSlideIndex + 1;
+        }
+
+        function changeSlide(direction) {
+            currentSlideIndex += direction;
+            if (currentSlideIndex >= slides.length) currentSlideIndex = 0;
+            if (currentSlideIndex < 0) currentSlideIndex = slides.length - 1;
+            updateSlideDisplay();
+        }
+
+        function generateCompliment() {
+            const name = document.getElementById('recipientName').value || "my friend";
+            const action = document.getElementById('recipientAction').value || "being so kind";
+            const loader = document.getElementById('complimentLoader');
+            const result = document.getElementById('complimentResult');
+            const text = document.getElementById('complimentText');
+
+            loader.classList.remove('hidden');
+            result.classList.add('hidden');
+
+            setTimeout(() => {
+                const templates = [
+                    `I appreciate you, ${name}, because you ${action}!`,
+                    `Thank you for ${action}, ${name}. You make our class better!`,
+                    `${name}, you make me smile when you ${action}.`,
+                    `You are so helpful, ${name}! Thanks for ${action}.`
+                ];
+                text.innerText = templates[Math.floor(Math.random() * templates.length)];
+                loader.classList.add('hidden');
+                result.classList.remove('hidden');
+            }, 800);
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === "ArrowRight") changeSlide(1);
+            if (e.key === "ArrowLeft") changeSlide(-1);
+        });
+    </script>
+</body>
+</html>
